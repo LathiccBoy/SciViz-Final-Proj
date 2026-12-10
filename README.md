@@ -7,8 +7,8 @@ This project aims to test the efficiency of different Marching Squares implement
 - (4) Row-Cached Edges
 
 Build
-cmake -B build && cmake --build build -j
-(Needs GLFW, libepoxy, and OpenMP)
+- cmake -B build && cmake --build build -j
+- (Needs GLFW, libepoxy, and OpenMP)
 
 Usage
 - ./contour                 synthetic field, 1024x1024, 12 levels
