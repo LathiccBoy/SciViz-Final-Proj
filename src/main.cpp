@@ -165,7 +165,6 @@ int main(int argc, char** argv) {
     bool benchOnly = false;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--size") && i + 1 < argc) size = std::atoi(argv[++i]);
-        else if (!std::strcmp(argv[i], "--asc") && i + 1 < argc) ascPath = argv[++i];
         else if (!std::strcmp(argv[i], "--levels") && i + 1 < argc) levels = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--bench")) benchOnly = true;
         else { std::fprintf(stderr, "unknown arg %s\n", argv[i]); return 1; }
@@ -174,7 +173,7 @@ int main(int argc, char** argv) {
     App app;
     app.levels = levels;
     try {
-        app.grid = ascPath.empty() ? makeTestField(size, size) : loadAsc(ascPath);
+        app.grid = makeTestField(size, size);
     } catch (const std::exception& e) {
         std::fprintf(stderr, "error: %s\n", e.what());
         return 1;

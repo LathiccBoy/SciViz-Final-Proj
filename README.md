@@ -10,11 +10,10 @@ Build
 - ``cmake -B build && cmake --build build -j``
 - (Needs GLFW, libepoxy, and OpenMP)
 
-Usage
-- ./contour                 (synthetic field, 1024x1024, 12 levels)
-- ./contour --size 4096     (bigger synthetic field)
-- ./contour --asc dem.asc   (OpenTopography ESRI ASCII grid)
-- ./contour --bench         (benchmark only (no window))
+Controls and Usage
+./contour                 synthetic field, 1024x1024, 12 levels
+./contour --size 4096     bigger synthetic field
+./contour --bench         benchmark only (no window)
 
 Controls
 - Number Keys 1-9: select algorithm
