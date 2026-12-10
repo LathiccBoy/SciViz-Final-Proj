@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+project(contour_bench CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(glfw3 REQUIRED)
+find_package(PkgConfig REQUIRED)
+find_package(OpenMP REQUIRED)
+pkg_check_modules(EPOXY REQUIRED IMPORTED_TARGET epoxy)
+
+add_executable(contour src/main.cpp src/marching_squares.cpp)
+target_link_libraries(contour PRIVATE glfw PkgConfig::EPOXY)
+target_link_libraries(contour PRIVATE OpenMP::OpenMP_CXX)
+if(MSVC)
+  target_compile_options(contour PRIVATE /W4)
+else()
+  target_compile_options(contour PRIVATE -Wall -Wextra)
+endif()
