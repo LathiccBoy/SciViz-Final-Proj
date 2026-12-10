@@ -1,11 +1,4 @@
-// Marching squares playground: interactive viewer + headless benchmark.
-//
-//   ./contour                    synthetic field, 1024x1024, 12 levels
-//   ./contour --size 4096        bigger synthetic field
-//   ./contour --asc dem.asc      OpenTopography ESRI ASCII grid
-//   ./contour --bench            benchmark only (no window)
-//
-// Viewer keys: 1-9 select algorithm | Up/Down change level count | F toggle field | B benchmark | Esc quit
+//Marching squares implementation testing: interactive viewer + headless benchmark
 
 #include <epoxy/gl.h>   //switched from glew for arch linux wayland compat
 #define GLFW_INCLUDE_NONE
@@ -22,8 +15,7 @@
 #include "algorithms.hpp"
 #include "grid.hpp"
 
-// ---------------------------------------------------------------- helpers
-
+//helpers
 static std::vector<float> makeLevels(const Grid& g, int n) {
     std::vector<float> v;
     for (int k = 1; k <= n; ++k) v.push_back(g.minv + (g.maxv - g.minv) * float(k) / float(n + 1));
@@ -65,8 +57,7 @@ static void runBenchmark(const Grid& g, int nLevels) {
     std::printf("\n");
 }
 
-// ---------------------------------------------------------------- GL
-
+//GL
 static GLuint compile(GLenum type, const char* src) {
     GLuint s = glCreateShader(type);
     glShaderSource(s, 1, &src, nullptr);
@@ -96,7 +87,7 @@ static GLuint makeProgram(const char* vs, const char* fs) {
     return p;
 }
 
-// Contour lines: vertices are in grid-index coordinates.
+//contour lines: vertices are in grid-index coordinates
 static const char* kLineVS = R"(#version 330 core
 layout(location = 0) in vec2 aPos;
 uniform vec2 uGridMax;   // (nx-1, ny-1)
@@ -111,7 +102,7 @@ out vec4 frag;
 void main() { frag = vec4(1.0, 1.0, 1.0, 1.0); }
 )";
 
-// Field background: attribute-less quad, colormapped in the fragment shader.
+//field background: attribute-less quad, colormapped in fragment shader
 static const char* kFieldVS = R"(#version 330 core
 out vec2 vUV;
 uniform vec2 uScale;
@@ -146,6 +137,7 @@ struct App {
     bool bench = false;
 };
 
+//input handling
 static void onKey(GLFWwindow* w, int key, int, int action, int) {
     if (action != GLFW_PRESS) return;
     App* app = static_cast<App*>(glfwGetWindowUserPointer(w));
@@ -166,6 +158,7 @@ static void onKey(GLFWwindow* w, int key, int, int action, int) {
     else if (key == GLFW_KEY_B) app->bench = true;
 }
 
+//main
 int main(int argc, char** argv) {
     int size = 1024, levels = 12;
     std::string ascPath;
@@ -191,7 +184,7 @@ int main(int argc, char** argv) {
 
     if (benchOnly) { runBenchmark(g, levels); return 0; }
 
-    // ---- window + GL
+    //window and GL
     if (!glfwInit()) return 1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -248,10 +241,7 @@ int main(int argc, char** argv) {
             glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(segs.size() * sizeof(Segment)), segs.data(), GL_DYNAMIC_DRAW);
             vertexCount = GLsizei(segs.size() * 2);
 
-            char title[256];
-            std::snprintf(title, sizeof title, "[%s] %d levels, %zu segments, %.2f ms", alg.name, app.levels,
-                          segs.size(), ms);
-            glfwSetWindowTitle(win, title);
+            std::printf("[%s] %d levels, %zu segments, %.2f ms\n", alg.name, app.levels, segs.size(), ms);
             app.dirty = false;
         }
 

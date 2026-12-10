@@ -11,8 +11,8 @@
 #include <vector>
 
 struct Grid {
-    int nx = 0, ny = 0;       // number of samples (cells are (nx-1) x (ny-1))
-    std::vector<float> v;     // row-major: v[j*nx + i], j = 0 is the bottom row
+    int nx = 0, ny = 0;       // number of samples
+    std::vector<float> v;     // row-major: v[j*nx + i]
     float minv = 0.f, maxv = 1.f;
 
     float at(int i, int j) const { return v[size_t(j) * nx + i]; }
@@ -24,8 +24,7 @@ struct Grid {
     }
 };
 
-// Sum of Gaussian bumps plus a ripple term. Smooth, with saddles and closed loops,
-// so every marching squares case (including the ambiguous ones) gets exercised.
+// Sum of Gaussian bumps plus a ripple term. Smooth with saddles and closed loops
 inline Grid makeTestField(int nx, int ny) {
     Grid g;
     g.nx = nx;
