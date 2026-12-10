@@ -11,9 +11,9 @@ Build
 - (Needs GLFW, libepoxy, and OpenMP)
 
 Controls and Usage
-./contour                 synthetic field, 1024x1024, 12 levels
-./contour --size 4096     bigger synthetic field
-./contour --bench         benchmark only (no window)
+- ``./contour``                 (synthetic field, 1024x1024, 12 levels)
+- ``./contour --size 4096``     (bigger synthetic field)
+- ``./contour --bench``         (benchmark only)
 
 Controls
 - Number Keys 1-9: select algorithm
